@@ -1,0 +1,128 @@
+/* Fonts are loaded via <link> in index.html so they don't block CSS parsing. */
+* { font-family: 'Inter', sans-serif; }
+.font-playfair { font-family: 'Playfair Display', serif; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accent focus ring for keyboard navigation; follows each element's radius. */
+:focus-visible {
+  outline: 2px solid #e8702a;
+  outline-offset: 3px;
+}
+
+/* ---- Liquid Glass design system ---- */
+
+/* Glass surface: translucent fill, 20px+ backdrop blur, and a beveled
+   1px edge via a gradient painted only in the border ring. */
+.glass {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04)) padding-box,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.18)) border-box;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Darker glass for panels floating over bright imagery (mobile menu, hero). */
+.glass-dark {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(12, 12, 16, 0.55), rgba(12, 12, 16, 0.38)) padding-box,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.15)) border-box;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.glass-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232, 112, 42, 0.5);
+  box-shadow:
+    0 14px 44px 0 rgba(31, 38, 135, 0.45),
+    0 0 32px 0 rgba(232, 112, 42, 0.14);
+}
+
+/* Aurora blobs drifting behind the glass; transform-only animation. */
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(7vw, 5vh, 0) scale(1.18); }
+}
+
+@keyframes heroReveal {
+  0% { opacity: 0; transform: translateY(28px); filter: blur(12px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes heroFadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroZoom {
+  0% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.hero-anim {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-reveal {
+  animation-name: heroReveal;
+  animation-duration: 1.1s;
+}
+
+.hero-fade {
+  animation-name: heroFadeUp;
+  animation-duration: 1s;
+}
+
+.hero-zoom {
+  animation: heroZoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-anim,
+  .hero-zoom {
+    animation: none;
+    opacity: 1;
+  }
+
+  .aurora-blob {
+    animation: none !important;
+  }
+
+  .glass-hover,
+  .glass-hover:hover {
+    transform: none;
+    transition: none;
+  }
+}
